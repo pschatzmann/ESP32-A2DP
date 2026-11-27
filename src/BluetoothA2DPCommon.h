@@ -85,8 +85,14 @@ using namespace esp_i2s;
 
 // Memory management ESP32 Core 3.3.7 and later: 
 // https://github.com/espressif/arduino-esp32/issues/12371
-#if __has_include("esp32-hal-bt-mem.h") 
-#include "esp32-hal-bt-mem.h" 
+#if __has_include("esp32-hal-bt-mem.h")
+#include "esp32-hal-bt-mem.h"
+#endif
+
+// Memory management ESP32 Core 4.0.0 and later (IDF 6): Classic Bluetooth
+// memory is released at startup unless its use is declared
+#if __has_include("esp32-hal-alloc-bt-classic-mem.h")
+#include "esp32-hal-alloc-bt-classic-mem.h"
 #endif
 
 #ifdef ARDUINO_ARCH_ESP32

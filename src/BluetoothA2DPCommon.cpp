@@ -103,7 +103,7 @@ bool BluetoothA2DPCommon::connect_to(esp_bd_addr_t peer) {
   set_scan_mode_connectable_default();
   esp_err_t err = esp_a2d_connect(peer);
   if (err != ESP_OK) {
-    ESP_LOGE(BT_AV_TAG, "esp_a2d_source_connect:%d", err);
+    ESP_LOGE(BT_AV_TAG, "esp_a2d_connect failed: %d", err);
   }
   return err == ESP_OK;
 }

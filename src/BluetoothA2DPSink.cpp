@@ -621,6 +621,12 @@ void BluetoothA2DPSink::av_hdl_a2d_evt(uint16_t event, void *p_param) {
           register_managed_decoder_seps();
         }
 #endif
+        // start automatic reconnect once the A2DP profile is initialized
+        if (reconnect_status == AutoReconnect && has_last_connection()) {
+          ESP_LOGD(BT_AV_TAG, "reconnect");
+          memcpy(peer_bd_addr, last_connection, ESP_BD_ADDR_LEN);
+          reconnect();
+        }
       } else {
         ESP_LOGI(BT_AV_TAG, "A2DP PROF STATE: Deinit Compl\n");
       }
@@ -1241,12 +1247,14 @@ void BluetoothA2DPSink::av_hdl_stack_evt(uint16_t event, void* p_param) {
         ESP_LOGE(BT_AV_TAG, "esp_a2d_sink_init");
       }
 
+#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(4, 0, 0)
       // start automatic reconnect if relevant and stack is up
       if (reconnect_status == AutoReconnect && has_last_connection()) {
         ESP_LOGD(BT_AV_TAG, "reconnect");
         memcpy(peer_bd_addr, last_connection, ESP_BD_ADDR_LEN);
         reconnect();
       }
+#endif
 
       /* set discoverable and connectable mode, wait to be connected */
       ESP_LOGD(BT_AV_TAG, "set_scan_mode_connectable(true)");

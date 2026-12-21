@@ -622,7 +622,10 @@ void BluetoothA2DPSink::av_hdl_a2d_evt(uint16_t event, void *p_param) {
         }
 #endif
         // start automatic reconnect once the A2DP profile is initialized
-        if (reconnect_status == AutoReconnect && has_last_connection()) {
+        // is_autoreconnect_allowed guards against a late/repeated init event
+        // after end(): reconnect() would otherwise re-enable it
+        if (is_autoreconnect_allowed && reconnect_status == AutoReconnect &&
+            has_last_connection()) {
           ESP_LOGD(BT_AV_TAG, "reconnect");
           memcpy(peer_bd_addr, last_connection, ESP_BD_ADDR_LEN);
           reconnect();
